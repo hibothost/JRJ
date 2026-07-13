@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "JRJ Survey Form Generator"
+version = "1.0.0"
+id = "artifacts/jrj-survey"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18747
+
+[services.development]
+run = "pnpm --filter @workspace/jrj-survey run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jrj-survey", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/jrj-survey/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18747"
+BASE_PATH = "/"
